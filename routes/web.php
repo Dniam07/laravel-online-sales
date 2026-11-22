@@ -6,6 +6,8 @@ use App\Http\Controllers\Admin\ProductCatalogController;
 use App\Http\Controllers\Admin\CartController;
 use App\Http\Controllers\Admin\CheckoutController;
 use App\Http\Controllers\Admin\CustomerOrderController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\AdminOrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -37,5 +39,14 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::get('/pesanan', [CustomerOrderController::class, 'index'])->name('orders.index');
-    Route::get('/pesanan/{order}', [CustomerOrderController::class, 'show'])->name('orders.show'); });
+    Route::get('/pesanan/{order}', [CustomerOrderController::class, 'show'])->name('orders.show');
+});
+
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
+    Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
+    Route::patch('/orders/{order}/confirm', [AdminOrderController::class, 'confirm'])->name('orders.confirm');
+    Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.status');
+    Route::patch('/orders/{order}/cancel', [AdminOrderController::class, 'cancel'])->name('orders.cancel'); });
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
