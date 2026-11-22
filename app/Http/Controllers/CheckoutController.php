@@ -31,7 +31,7 @@ class CheckoutController extends Controller
             $subtotal += $lineTotal;
             $items->push(compact('product', 'quantity', 'lineTotal'));
         }
-        return view('checkout.index', ['items' => $items, 'subtotal' => $subtotal, 'shippingServices' => ShippingService::where('is_active', true)->orderBy('courier')->get(),]);
+        return view('checkout.index', ['items' => $items, 'subtotal' => $subtotal, 'shippingServices' => ShippingService::where('is_active', true)->orderBy('courier')->get(), 'checkoutToken' => Str::uuid()->toString()]);
     }
     public function store(CheckoutRequest $request): RedirectResponse
     {

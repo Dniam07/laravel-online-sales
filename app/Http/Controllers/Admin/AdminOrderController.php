@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
-class OrderController extends Controller
+class AdminOrderController extends Controller
 {
     public function index(Request $request): View
     {
